@@ -133,11 +133,14 @@ gh auth login
 ## Getting Started
 
 1. Ensure Node.js 18+ and Git are installed
-2. Install and authenticate at least one provider (Codex or Claude Code)
-3. (Optional) Install and authenticate [GitHub CLI](https://docs.github.com/en/github-cli/github-cli/quickstart)
-4. Clone this repository
-5. Install dependencies: `npm install`
-6. Run the app: `npm run dev`
+2. Install [uv](https://docs.astral.sh/uv/) (Python package manager - handles Python setup automatically)
+3. Install and authenticate at least one provider (Codex or Claude Code)
+4. (Optional) Install and authenticate [GitHub CLI](https://docs.github.com/en/github-cli/github-cli/quickstart)
+5. Clone this repository
+6. Install dependencies: `npm install`
+7. Run the app: `npm run dev`
+
+The project uses `uv` to manage Python for building native modules. When you run `npm install`, uv automatically installs the correct Python version as specified in `.python-version`.
 
 In the chat input, use the provider selector to switch between Codex and Claude Code. Once a chat has started with Codex or Claude, the provider is locked for that chat.
 
@@ -153,17 +156,17 @@ Outputs: `release/emdash-arm64.dmg` and `release/emdash-arm64.zip`
 
 ### Linux
 
-Install build dependencies:
+Install system build dependencies (uv will handle Python):
 
 ```bash
 # Debian/Ubuntu
-sudo apt-get install -y python3 python3-dev build-essential
+sudo apt-get install -y build-essential
 
 # Fedora/RHEL
-sudo dnf install -y python3 python3-devel gcc gcc-c++ make
+sudo dnf install -y gcc gcc-c++ make
 
 # Arch
-sudo pacman -S python base-devel
+sudo pacman -S base-devel
 ```
 
 Build the app:
@@ -188,14 +191,13 @@ emdash  # Run from command line after install
 
 ### Windows
 
-Install build dependencies (via [Chocolatey](https://chocolatey.org/)):
+Install build tools (uv will handle Python):
 
 ```powershell
-choco install python build-essentials
+choco install visualstudio2022buildtools
 ```
 
 Or install manually:
-- [Python 3](https://www.python.org/downloads/)
 - [Visual Studio Build Tools](https://visualstudio.microsoft.com/downloads/) (or Visual Studio with C++ workload)
 
 Build the app:
