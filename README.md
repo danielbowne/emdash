@@ -133,14 +133,14 @@ gh auth login
 ## Getting Started
 
 1. Ensure Node.js 18+ and Git are installed
-2. Install [uv](https://docs.astral.sh/uv/) (Python package manager - handles Python setup automatically)
+2. Install [uv](https://docs.astral.sh/uv/getting-started/installation/) (Python package manager - handles Python setup automatically)
 3. Install and authenticate at least one provider (Codex or Claude Code)
 4. (Optional) Install and authenticate [GitHub CLI](https://docs.github.com/en/github-cli/github-cli/quickstart)
 5. Clone this repository
 6. Install dependencies: `npm install`
 7. Run the app: `npm run dev`
 
-The project uses `uv` to manage Python for building native modules. When you run `npm install`, uv automatically installs the correct Python version as specified in `.python-version`.
+The project uses `uv` to manage Python for building native modules. When you run `npm install`, uv automatically installs the correct Python version and build dependencies as specified in `pyproject.toml`.
 
 In the chat input, use the provider selector to switch between Codex and Claude Code. Once a chat has started with Codex or Claude, the provider is locked for that chat.
 
